@@ -11,9 +11,12 @@ jobs:
       - name: Get code
         uses: actions/checkout@v5
       - name: Load & Cache dependencies
+        id: print_op_id
         uses: ./.github/actions_folder/cached-deps
         with:
           caching: 'false'
+      - name: Output Custom Text
+        run: echo "Cache Used Custom ${{steps.print_op_id.outputs.used-cache}}"
       - name: Lint code
         run: npm run lint
   test:
